@@ -42,6 +42,14 @@ These photos show the module’s pin connections and printed specifications.
 
 ![Close-up of the MAX98357A module pin labels](max98357a-module-front-detail.jpg)
 
+### ESP32-C6 DevKitC-1 Board
+
+These photos show the board’s pin labels and component side.
+
+| Pinout side | Component side |
+| :---: | :---: |
+| ![Pinout side of the ESP32-C6 DevKitC-1 board, with GPIO labels](esp32-c6-devkitc-1-pinout-side.jpg) | ![Component side of the ESP32-C6 DevKitC-1 board](esp32-c6-devkitc-1-component-side.jpg) |
+
 ---
 
 ## ⚡ Anti-Corrosion Strobe Sensing
