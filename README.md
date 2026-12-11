@@ -30,6 +30,18 @@ An enterprise-grade, ultra-reliable IoT firmware designed for the **ESP32-C6 Dev
 | **Water Level Probe** | Medium (60%) | `GPIO 11` | Digital Input (Medium level probe, 55 cm) |
 | **Water Level Probe** | Full (100%) | `GPIO 22` | Digital Input (Full level probe, 90 cm) |
 
+### MAX98357A I2S Amplifier Module
+
+These photos show the module’s pin connections and printed specifications.
+
+| Front (module and pins) | Back (printed specifications) |
+| :---: | :---: |
+| ![Front of the MAX98357A module, showing its pin connections](max98357a-module-front-overview.jpg) | ![Back of the MAX98357A module, showing its printed electrical specifications](max98357a-module-back-labels.jpg) |
+
+**Pinout close-up**
+
+![Close-up of the MAX98357A module pin labels](max98357a-module-front-detail.jpg)
+
 ---
 
 ## ⚡ Anti-Corrosion Strobe Sensing
