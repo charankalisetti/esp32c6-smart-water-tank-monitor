@@ -12,7 +12,7 @@ An enterprise-grade, ultra-reliable IoT firmware designed for the **ESP32-C6 Dev
 - ☁️ **Dual Cloud Synchronization**:
   - **Blynk IoT REST API**: Real-time water percentage, probe state indicators (`V0`–`V4`), and smart push notification filtering.
   - **Sinric Pro / Google Assistant**: WebSocket interface for native voice queries (*"Hey Google, what is the water level?"*).
-- 📶 **Dual-Router Auto-Failover**: Automatically reconnects and switches between Primary (`<REDACTED_WIFI_PRIMARY_SSID>`) and Secondary (`<REDACTED_WIFI_SECONDARY_SSID>`) with exponential backoff and jitter.
+- 📶 **Dual-Router Auto-Failover**: Automatically reconnects and switches between your configured Primary and Secondary Wi-Fi routers with exponential backoff and jitter.
 - ⚡ **Autonomous Power-Loss Recovery**: 100% automatic recovery after blackouts with NVS Flash persistence, router reboot delay tolerance, and instant level announcement.
 - 🛡️ **Industrial Reliability**: Task Watchdog Timer (TWDT) with 15s panic reset, TLS Handshake Mutex for heap safety, and memory sanitization.
 
@@ -194,7 +194,7 @@ esp32c6_max98357a_sine/
     │       └── tank_full_te.c/.h   # Telugu: "ట్యాంక్ నిండిపోయింది" array definition
     ├── cloud/                      # Network, Cloud & Voice Assistant Integrations
     │   ├── CMakeLists.txt          # Cloud component build rules
-    │   ├── wifi_config.h           # Wi-Fi SSIDs, passwords, Blynk tokens, and Sinric keys
+    │   ├── wifi_config.example.h   # Template for local credentials (copy to git-ignored wifi_config.h)
     │   ├── wifi_manager.c / .h     # Dual-router auto-failover with exponential backoff
     │   ├── wifi_prov.c / .h        # Encrypted NVS Flash Wi-Fi credential storage
     │   ├── blynk_client.c / .h     # Blynk IoT REST API client (V0–V4 virtual pins)
@@ -270,8 +270,8 @@ This component directly interfaces with physical sensors and audio hardware:
 
 This component handles wireless connectivity and cloud synchronization:
 
-* **[`components/cloud/wifi_config.h`](file:///c:/Users/chara/.gemini/antigravity-ide/scratch/esp32c6_max98357a_sine/components/cloud/wifi_config.h)**:
-  Stores configuration parameters including Primary Router credentials (`<REDACTED_WIFI_PRIMARY_SSID>`), Secondary Router credentials (`<REDACTED_WIFI_SECONDARY_SSID>`), Blynk Device Auth Token, and Sinric Pro Device IDs.
+* **`components/cloud/wifi_config.example.h`**:
+  Template for local Wi-Fi, Blynk, and Sinric Pro settings. Copy it to `components/cloud/wifi_config.h` (git-ignored) and fill in your credentials locally before building.
 * **[`components/cloud/wifi_manager.c` & `.h`](file:///c:/Users/chara/.gemini/antigravity-ide/scratch/esp32c6_max98357a_sine/components/cloud/wifi_manager.c)**:
   Dual-Router Auto-Failover Wi-Fi manager. Automatically connects to Router #1, fails over to Router #2 if unavailable, and uses exponential backoff with random jitter during power outages. Sets `EVT_WIFI_CONNECTED` once online.
 * **[`components/cloud/wifi_prov.c` & `.h`](file:///c:/Users/chara/.gemini/antigravity-ide/scratch/esp32c6_max98357a_sine/components/cloud/wifi_prov.c)**:
@@ -336,6 +336,12 @@ flowchart TD
 ### Environment Requirements
 - **PlatformIO**: Core v6.1+ with `espressif32` platform.
 - **Framework**: ESP-IDF v6.0.1.
+
+### Configure Local Credentials
+Copy the template and fill in your real Wi-Fi, Blynk, and Sinric Pro credentials (`wifi_config.h` is ignored by Git):
+```powershell
+Copy-Item components/cloud/wifi_config.example.h components/cloud/wifi_config.h
+```
 
 ### Flash Firmware over COM Port
 ```powershell

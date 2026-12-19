@@ -20,3 +20,12 @@ Thumbs.db
 
 # Ignored test scratch folders
 sinric_sdk_repo/
+
+# Local secrets & credentials (never commit)
+components/cloud/wifi_config.h
+main/wifi_config.h
+.env
+.env.*
+*.env
+secrets.h
+

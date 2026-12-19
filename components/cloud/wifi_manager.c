@@ -4,7 +4,7 @@
  *
  * Reconnection strategy:
  *   1. Exponential backoff with randomized jitter (2s -> 4s -> 8s -> 16s -> 32s -> 60s max).
- *   2. Automatic dual-router failover (switches between primary "<REDACTED_WIFI_PRIMARY_SSID>" and secondary "<REDACTED_WIFI_SECONDARY_SSID>" after 5 failures).
+ *   2. Automatic dual-router failover (switches between primary and secondary Wi-Fi networks after 5 failures).
  *   3. Reset retry counters on IP acquisition.
  *
  * @author Senior ESP-IDF Embedded Systems Engineer

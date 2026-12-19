@@ -99,7 +99,7 @@ static esp_err_t blynk_https_get(const char *url)
     if (ret == ESP_OK) {
         int status = esp_http_client_get_status_code(client);
         if (status != 200) {
-            ESP_LOGW(TAG, "Blynk HTTP %d for %s", status, url);
+            ESP_LOGW(TAG, "Blynk HTTPS request returned HTTP %d", status);
             ret = ESP_FAIL;
         }
     } else {
